@@ -85,9 +85,9 @@ print(f"{closest} wins")
 for k in range(len(guessed_list)):
     if guessed_list[k] == closest:
         print(f"{name_list[k]} wins the game!!!")
-memory_testing = input("What was the original 5 numbers in the previous game:  ").replace(","," ").split()
+memory_testing = input("What were the original 5 numbers in the previous game:  ").replace(","," ").split()
 if memory_testing == [str(num) for num in random_number_list]:
     print("Correct! You remembered all the numbers")
 else:
     print(f"The correct order was: {random_number_list}")
-print("I randomly asked you to enter the original 5 numbers to compare immediate memory retenton with delayed memory retention")
+print("I randomly asked you to enter the original 5 numbers to compare immediate memory retention with delayed memory retention")
