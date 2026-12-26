@@ -1,10 +1,3 @@
-# Five pupils can play the game at once.
-# Each player chooses a number between 1 and 100. Then a random number is generated.
-# Whoever was furthest from the random number is out of the game.
-# The four remaining players then pick a new number.
-# This continues with one player being removed each round until only one player is left and they are the winner.
-#Add your own flair and additional features to your program as an extension,
-# including preventing the same number being chosen by multiple players
 import random
 import time
 
@@ -41,12 +34,12 @@ random_number = random.randint(1,100)
 for i in range(5):
     name = input("Enter your name(quit to end): ").title().strip().replace(","," ")
     if name.lower() == "quit":
-        reason = input("Why do u not want to play my interesting game??? - Do you want to play(Y/N): ").strip().lower()
+        reason = input("Are you sure you want to exit? (Y/N): ").strip().lower()
         if reason == "y":
-            print("You have come to your senses")
+            print("Welcome back!!")
             continue
         else:
-            print("You're boring!!!")
+            print("Thanks for playing!!")
         # break will only exit the loop but still run the countdown of the game and not the entire program - so we use "raise SystemExit" to completely end the program.
         raise SystemExit
     else:
@@ -91,7 +84,7 @@ closest = min(guessed_list, key=lambda x: abs(x - random_number))
 print(f"{closest} wins")
 for k in range(len(guessed_list)):
     if guessed_list[k] == closest:
-        print(f"{name_list[k]} wins the game and the rest are losers!!!")
+        print(f"{name_list[k]} wins the game!!!")
 memory_testing = input("What was the original 5 numbers in the previous game:  ").replace(","," ").split()
 if memory_testing == [str(num) for num in random_number_list]:
     print("Correct! You remembered all the numbers")
